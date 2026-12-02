@@ -13,6 +13,18 @@ generate_monthly_counts <- function(cdm, threshold, replacement,
   level <- match.arg(level)
   .summarise <- function(...) summarise_counts(..., level = level)
 
+  # Each patient's gender and race are counted once: in their first visit
+  first_visit <- cdm[["visit_occurrence"]] |>
+    dplyr::group_by(.data$person_id) |>
+    dplyr::summarise(
+      visit_start_date = min(.data$visit_start_date, na.rm = TRUE),
+      .groups = "drop"
+    ) |>
+    dplyr::inner_join(
+      dplyr::select(cdm[["person"]], "person_id", "gender_concept_id", "race_concept_id"),
+      by = "person_id"
+    )
+
   # Combine results for all tables
   arg_list <- list(
     list(
@@ -49,6 +61,16 @@ generate_monthly_counts <- function(cdm, threshold, replacement,
       omop_table = cdm[["specimen"]],
       concept_col = "specimen_concept_id",
       date_col = "specimen_date"
+    ),
+    list(
+      omop_table = first_visit,
+      concept_col = "gender_concept_id",
+      date_col = "visit_start_date"
+    ),
+    list(
+      omop_table = first_visit,
+      concept_col = "race_concept_id",
+      date_col = "visit_start_date"
     )
   )
 
