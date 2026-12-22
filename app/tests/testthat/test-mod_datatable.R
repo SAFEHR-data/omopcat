@@ -72,7 +72,7 @@ test_that("Adding records and patients counts to concepts table works", {
   concepts_with_counts <- join_counts_to_concepts(mock_selection_data, mock_monthly_counts, selected_dates)
 
   expect_in(
-    c("concept_id", "concept_name", "total_records", "mean_persons"),
+    c("concept_id", "concept_name", "total_records", "mean_persons", "concept_code"),
     names(concepts_with_counts)
   )
   expect_equal(nrow(concepts_with_counts), 3)

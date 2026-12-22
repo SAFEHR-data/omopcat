@@ -72,6 +72,7 @@ mod_datatable_server <- function(id, selected_dates, bundle_concepts) {
       "Total Records" = "total_records",
       "Domain ID" = "domain_id",
       "Vocabulary ID" = "vocabulary_id",
+      "Code" = "concept_code",
       "Concept Class ID" = "concept_class_id"
     )
     column_names[mean_persons_name] <- "mean_persons"
@@ -173,7 +174,7 @@ join_counts_to_concepts <- function(concepts, monthly_counts, selected_dates = N
     dplyr::select(
       "concept_id", "concept_name",
       "total_records", "mean_persons",
-      "domain_id", "vocabulary_id", "concept_class_id"
+      "domain_id", "vocabulary_id", "concept_code", "concept_class_id"
     ) |>
     # Conditionally round numbers for better display
     dplyr::mutate(
